@@ -1,7 +1,7 @@
 {
   "name": "youtube-analyst",
   "displayName": "YouTube Analyst",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Claude Code skills for YouTube analytics: which videos are unusual for a channel, whether a click-through-rate difference is real or just traffic mix, where viewers leave and what was said there, metadata limits before upload, 2026-2027 monetisation and disclosure rules, and safe use of the YouTube Data and Analytics APIs.",
   "author": {
     "name": "Viprasol Tech",

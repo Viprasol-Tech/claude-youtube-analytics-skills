@@ -4,6 +4,11 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-16
+
+### Added
+- A README inside the plugin folder: what it runs, reads and sends, example requests and help.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
