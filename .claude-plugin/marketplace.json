@@ -1,0 +1,26 @@
+{
+  "name": "claude-youtube-analytics-skills",
+  "description": "Free Claude Code skills for YouTube analytics: read Studio exports honestly, test CTR differences, turn retention curves into timestamps, check metadata and policy, and use the YouTube APIs safely.",
+  "owner": {
+    "name": "Viprasol Tech",
+    "url": "https://viprasol.com"
+  },
+  "plugins": [
+    {
+      "name": "youtube-analyst",
+      "source": "./plugins/youtube-analyst",
+      "description": "6 skills: youtube-channel-report, youtube-ctr-tests, youtube-retention, youtube-metadata-check, youtube-policy-check and youtube-data-api, with three offline tools for Studio exports, retention curves and video metadata.",
+      "category": "productivity",
+      "tags": [
+        "youtube",
+        "youtube-analytics",
+        "youtube-studio",
+        "content-creator",
+        "audience-retention",
+        "click-through-rate",
+        "ab-testing",
+        "creator-economy"
+      ]
+    }
+  ]
+}
