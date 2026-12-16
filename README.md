@@ -2,7 +2,9 @@
 
 <img src=".github/social-preview.png" alt="Claude YouTube Analytics Skills: read your Studio exports honestly." width="100%">
 
-### Claude Code skills for YouTube analytics
+# Claude YouTube Analytics Skills: CTR, Retention and Studio Exports
+
+Claude Code skills for YouTube analytics.
 
 **Channel reports · CTR and A/B tests · retention curves with timestamps · metadata checks · monetisation and disclosure rules · YouTube APIs**<br>
 Give Claude your own YouTube Studio export. Get answers that survive a second look.
@@ -13,7 +15,7 @@ Give Claude your own YouTube Studio export. Get answers that survive a second lo
 [![Skills](https://img.shields.io/badge/skills-6-765820?style=for-the-badge)](#-whats-inside)
 [![CI](https://img.shields.io/github/actions/workflow/status/Viprasol-Tech/claude-youtube-analytics-skills/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/Viprasol-Tech/claude-youtube-analytics-skills/actions/workflows/ci.yml)
 
-[Quick start](#-quick-start) · [See it work](#-see-it-work) · [What's inside](#-whats-inside) · [2026 changes](#-what-changed-in-2026) · [Changelog](CHANGELOG.md)
+[Quick start](#-quick-start) · [See it work](#-see-it-work) · [What's inside](#-whats-inside) · [2026 changes](#-what-changed-in-2026) · [Questions](#-questions-people-ask) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -157,7 +159,15 @@ Want every Viprasol plugin? Add the [Viprasol marketplace](https://github.com/Vi
 `claude plugin marketplace add Viprasol-Tech/claude-plugins`, then
 `claude plugin install <plugin>@viprasol`.
 
-**Option B: installer** (copies the skills to `~/.claude/skills`, replacing
+**Option B: the open `skills` installer** ([skills.sh](https://skills.sh), needs Node.js)
+
+```bash
+npx skills add Viprasol-Tech/claude-youtube-analytics-skills --agent claude-code
+```
+
+Choose all skills when it asks: some of them share a script.
+
+**Option C: installer** (copies the skills to `~/.claude/skills`, replacing
 any existing skills with the same names)
 
 ```bash
@@ -177,6 +187,30 @@ Use `Table data.csv` from the zip. Set Studio to English first.
 Edit the video with [claude-video-editing-skills](https://github.com/Viprasol-Tech/claude-video-editing-skills),
 clean the sound with [claude-audio-editing-skills](https://github.com/Viprasol-Tech/claude-audio-editing-skills),
 then learn from the result with this pack.
+
+## ❓ Questions people ask
+
+### Why did my YouTube CTR drop when my thumbnails did not change?
+
+Often because the impressions came from somewhere else. Home (Browse) normally has a lower click-through rate than Search, so a video that breaks out on Home loses total CTR while doing better everywhere. Export the Traffic source view for two periods of equal length and judge the thumbnail by the rows, not by the total.
+[More on this](plugins/youtube-analyst/skills/youtube-ctr-tests/SKILL.md)
+
+### Does YouTube's A/B test pick the thumbnail with the best click-through rate?
+
+No. YouTube's A/B test picks the winner by watch time share, not by CTR, so a thumbnail that gets more clicks and shorter views can lose. The test compares up to 3 titles, thumbnails or combinations for up to 2 weeks, as of December 2026. It is not available for Shorts, made-for-kids, mature or private videos.
+[More on this](plugins/youtube-analyst/skills/youtube-ctr-tests/SKILL.md)
+
+### What are the YouTube Partner Program requirements from 1 February 2027?
+
+From 1 February 2027, new applicants for ad and Premium revenue need 1,000 subscribers and 8,000 watch hours or 20M Shorts views, up from 4,000 hours or 10M. Members must accept new terms by 31 January 2027. YouTube's main eligibility page still shows the old numbers, as of December 2026.
+[More on this](plugins/youtube-analyst/skills/youtube-policy-check/SKILL.md)
+
+### Why did YouTube API videos.update delete my video description and tags?
+
+The `videos.update` call clears whatever you leave out. Sending a `snippet` with only a new title deletes the description and tags. Read the video first, change the field, then send the whole snippet back. The same trap applies to `status`, where omitted fields reset `embeddable` and `publicStatsViewable` to false.
+[More on this](plugins/youtube-analyst/skills/youtube-data-api/SKILL.md)
+
+Answers come from the linked skills, checked in November and December 2026. Rules, fees and limits change, so confirm one before you rely on it.
 
 ## 🗂️ Repository layout
 

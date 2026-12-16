@@ -78,6 +78,8 @@ def check_skill(skill_dir: Path) -> None:
         fail(f"{rel}/SKILL.md: description is {len(desc)} chars (max {MAX_DESCRIPTION})")
     if text.count("\n") > MAX_SKILL_LINES:
         fail(f"{rel}/SKILL.md: over {MAX_SKILL_LINES} lines; move detail to a reference file")
+    if "reference.md" in text and not (skill_dir / "reference.md").is_file():
+        fail(f"{rel}/SKILL.md: mentions reference.md, but the file is missing")
     for script in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+\.py)", text):
         if not (skill_dir / script).resolve().is_file():
             fail(f"{rel}/SKILL.md: referenced script not found: {script}")
